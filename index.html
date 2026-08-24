@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Hội iVan – Đá hết mình, vui hết nấc ⚽</title>
+<meta name="theme-color" content="#0A0C0F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0C0F;
+    --surface:#15181D;
+    --surface-2:#1C2027;
+    --border:rgba(255,255,255,.08);
+    --text:#F5F6F7;
+    --muted:#8B929B;
+    --turf:#A8FF60;
+    --turf-dim:#7BD64B;
+    --gold:#FFC542;
+    --live:#FF6B4A;
+    --radius-lg:28px;
+    --radius-md:22px;
+    --radius-sm:16px;
+    --maxw:480px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{background:var(--bg);}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:env(safe-area-inset-bottom);
+    overflow-x:hidden;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;position:relative;}
+  h1,h2,h3,.display{font-family:'Be Vietnam Pro',sans-serif;}
+  img{max-width:100%;display:block;}
+
+  /* ---------- fallback ảnh (khi chưa có file trong /images) ---------- */
+  .ph{position:relative;background:linear-gradient(135deg,#1E232B,#12151A);overflow:hidden;}
+  .ph::after{
+    content:attr(data-ph);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-size:22px;opacity:.35;
+  }
+  .ph img{width:100%;height:100%;object-fit:cover;position:relative;z-index:1;}
+  .ph.img-missing img{display:none;}
+
+  /* ---------- header nhỏ dạng thanh chữ nhật ---------- */
+  header.topbar{
+    position:sticky;top:0;z-index:50;
+    padding-top:env(safe-area-inset-top);
+    background:rgba(10,12,15,.72);backdrop-filter:blur(16px) saturate(140%);
+    -webkit-backdrop-filter:blur(16px) saturate(140%);
+    border-bottom:1px solid var(--border);
+    transition:background .25s ease;
+  }
+  .topbar-inner{
+    max-width:var(--maxw);margin:0 auto;height:48px;
+    display:flex;align-items:center;gap:10px;padding:0 18px;
+  }
+  .topbar-logo{width:26px;height:26px;border-radius:8px;flex-shrink:0;}
+  .topbar-inner span{font-family:'Be Vietnam Pro';font-weight:800;font-size:14px;letter-spacing:.02em;}
+  .topbar-inner .tag{margin-left:auto;font-size:11px;color:var(--turf);border:1px solid rgba(168,255,96,.3);
+    padding:3px 9px;border-radius:100px;font-weight:600;background:rgba(168,255,96,.08);}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:78vh;display:flex;flex-direction:column;justify-content:flex-end;
+    padding:32px 20px 40px;overflow:hidden;}
+  .hero-bg{position:absolute;inset:0;background:#12151A;}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;}
+  .hero-bg::before{content:'';position:absolute;inset:0;z-index:2;
+    background:linear-gradient(180deg,rgba(10,12,15,.15) 0%,rgba(10,12,15,.35) 45%,rgba(10,12,15,.96) 100%);}
+  .hero-content{position:relative;z-index:3;}
+  .hero-logo{width:64px;height:64px;border-radius:18px;margin-bottom:16px;border:1px solid var(--border);}
+  .hero-content .eyebrow{color:var(--turf);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;}
+  .hero-content h1{font-size:34px;line-height:1.08;font-weight:900;margin:0 0 12px;letter-spacing:-.01em;}
+  .hero-content h1 em{font-style:normal;color:var(--turf);}
+  .hero-content p{color:var(--muted);font-size:14.5px;line-height:1.55;margin:0;max-width:340px;}
+  .scroll-cue{position:relative;z-index:3;margin-top:26px;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;}
+  .scroll-cue .dot{width:6px;height:6px;border-radius:50%;background:var(--turf);animation:pulse 1.6s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:.4;transform:scale(.85);}50%{opacity:1;transform:scale(1.1);}}
+
+  /* ---------- Section chung ---------- */
+  section{padding:52px 18px 0;}
+  .section-head{margin-bottom:16px;}
+  .section-head .eyebrow{color:var(--turf);font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;}
+  .section-head h2{font-size:23px;font-weight:800;margin:4px 0 0;letter-spacing:-.01em;}
+
+  /* ---------- Bento grid ---------- */
+  .bento{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;}
+  .card.full{grid-column:1/-1;}
+  .card h3{font-size:14px;font-weight:700;margin:0 0 6px;}
+  .card p{font-size:13px;color:var(--muted);line-height:1.55;margin:0;}
+  .card .ic{font-size:22px;margin-bottom:10px;display:block;}
+
+  /* founders */
+  .founder-row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px;}
+  .founder{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);
+    padding:16px 12px;text-align:center;}
+  .founder .ph{width:64px;height:64px;border-radius:50%;margin:0 auto 10px;}
+  .founder .name{font-size:13px;font-weight:700;}
+  .founder .role{font-size:11px;color:var(--muted);margin-top:2px;}
+
+  /* ---------- Thống kê ---------- */
+  .stat-hero{background:linear-gradient(160deg,var(--surface),var(--surface-2));border:1px solid var(--border);
+    border-radius:var(--radius-lg);padding:34px 20px;text-align:center;position:relative;overflow:hidden;}
+  .stat-hero::before{content:'⚽';position:absolute;font-size:150px;opacity:.05;right:-24px;top:-30px;}
+  .stat-hero .num{font-family:'Be Vietnam Pro';font-weight:900;font-size:56px;color:var(--turf);line-height:1;}
+  .stat-hero .lbl{font-size:13px;color:var(--muted);margin-top:8px;font-weight:600;letter-spacing:.03em;}
+
+  /* ---------- Đội hình ---------- */
+  .member-list{display:flex;flex-direction:column;gap:10px;}
+  .member-card{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--border);
+    border-radius:999px 20px 20px 999px;padding:8px 16px 8px 8px;}
+  .member-card .ph{width:60px;height:60px;border-radius:50%;flex-shrink:0;}
+  .member-card .name{font-size:14.5px;font-weight:700;}
+  .member-card .nick{font-size:12.5px;color:var(--turf);margin-top:2px;font-weight:600;}
+
+  /* ---------- Lịch đá bóng - dạng vé xé ---------- */
+  .ticket{display:flex;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);
+    overflow:hidden;position:relative;margin-bottom:14px;}
+  .ticket-stub{width:96px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.03);border-right:2px dashed rgba(255,255,255,.15);position:relative;padding:14px 6px;}
+  .ticket-stub::before,.ticket-stub::after{content:'';position:absolute;right:-11px;width:22px;height:22px;
+    border-radius:50%;background:var(--bg);border:1px solid var(--border);}
+  .ticket-stub::before{top:-11px;}
+  .ticket-stub::after{bottom:-11px;}
+  .ticket-stub .wd{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;}
+  .ticket-stub .dd{font-family:'Be Vietnam Pro';font-size:26px;font-weight:900;line-height:1;margin:2px 0;}
+  .ticket-stub .mm{font-size:11px;color:var(--muted);}
+  .ticket-main{flex:1;padding:16px 16px 16px 18px;}
+  .ticket-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(255,107,74,.12);color:var(--live);
+    font-size:11px;font-weight:700;padding:4px 10px;border-radius:100px;margin-bottom:9px;}
+  .ticket-main .vs{font-size:15.5px;font-weight:800;margin-bottom:8px;}
+  .ticket-row{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);margin-top:5px;}
+  .ticket-row b{color:var(--text);font-weight:600;}
+
+  /* ---------- Kết quả gần đây ---------- */
+  .soon-card{background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius-lg);
+    padding:44px 20px;text-align:center;}
+  .soon-card .ic{font-size:30px;margin-bottom:10px;}
+  .soon-card p{color:var(--muted);font-size:14px;font-weight:600;margin:0;}
+
+  /* ---------- Giải nội bộ ---------- */
+  .award-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+  .award{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:16px;}
+  .award .ic{font-size:24px;}
+  .award .title{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:8px;}
+  .award .name{font-size:15px;font-weight:800;margin-top:3px;color:var(--gold);}
+
+  /* ---------- Thư viện ảnh ---------- */
+  .gallery-scroll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;
+    margin:0 -18px;padding-left:18px;padding-right:18px;}
+  .gallery-scroll::-webkit-scrollbar{display:none;}
+  .gallery-item{flex:0 0 auto;width:132px;height:170px;border-radius:var(--radius-sm);scroll-snap-align:start;
+    border:1px solid var(--border);cursor:zoom-in;}
+  .gallery-item img{width:100%;height:100%;object-fit:cover;}
+
+  /* lightbox */
+  .lightbox{position:fixed;inset:0;background:rgba(6,7,9,.96);z-index:200;display:none;
+    align-items:center;justify-content:center;backdrop-filter:blur(6px);}
+  .lightbox.open{display:flex;}
+  .lightbox img{max-width:92vw;max-height:78vh;border-radius:12px;transition:transform .25s ease;transform:scale(1);cursor:zoom-in;}
+  .lightbox img.zoomed{transform:scale(1.9);cursor:zoom-out;}
+  .lb-close{position:absolute;top:calc(env(safe-area-inset-top) + 16px);right:20px;width:36px;height:36px;
+    border-radius:50%;background:var(--surface-2);border:1px solid var(--border);color:var(--text);
+    font-size:16px;display:flex;align-items:center;justify-content:center;}
+  .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;
+    background:var(--surface-2);border:1px solid var(--border);color:var(--text);font-size:18px;
+    display:flex;align-items:center;justify-content:center;}
+  .lb-prev{left:14px;} .lb-next{right:14px;}
+
+  /* ---------- Footer slogan ---------- */
+  .final{margin-top:60px;padding:54px 24px 44px;text-align:center;position:relative;
+    background:radial-gradient(circle at 50% 0%,rgba(168,255,96,.08),transparent 60%);}
+  .final .quote{font-family:'Be Vietnam Pro';font-weight:800;font-size:20px;line-height:1.45;letter-spacing:-.01em;}
+  .final .quote span{color:var(--turf);}
+  .final .sub{margin-top:12px;font-size:14.5px;color:var(--muted);font-weight:600;}
+  .final .credit{margin-top:34px;font-size:11px;color:#555b63;}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
+  .rv.in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion:reduce){
+    .rv{opacity:1;transform:none;transition:none;}
+    .scroll-cue .dot{animation:none;}
+  }
+  a{color:inherit;text-decoration:none;}
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <div class="ph topbar-logo" data-ph="🏆"><img src="images/logo.png" alt="Logo Hội iVan"></div>
+    <span>HỘI iVAN</span>
+    <span class="tag">⚽ EST. 2024</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- 1. HERO -->
+  <section class="hero" style="padding-top:0;">
+    <div class="hero-bg ph" data-ph="⚽">
+      <img src="images/hero-bg.jpg" alt="Sân bóng Hội iVan">
+    </div>
+    <div class="hero-content">
+      <div class="ph hero-logo" data-ph="🏆"><img src="images/logo.png" alt="Logo Hội iVan"></div>
+      <div class="eyebrow">Hội anh em mê bóng đá</div>
+      <h1>HỘI <em>iVAN</em><br>ĐÁ HẾT MÌNH,<br>VUI HẾT NẤC ⚽</h1>
+      <p>Không drama, không kèo dưới — chỉ có anh em, trái bóng và những trận cười xỉu trên sân.</p>
+    </div>
+    <div class="scroll-cue"><span class="dot"></span> Kéo xuống để xem cả hội</div>
+  </section>
+
+  <!-- 2. GIỚI THIỆU -->
+  <section class="rv">
+    <div class="section-head">
+      <div class="eyebrow">Câu chuyện</div>
+      <h2>Giới thiệu Hội iVan</h2>
+    </div>
+    <div class="bento">
+      <div class="card">
+        <span class="ic">📅</span>
+        <h3>Ngày thành lập</h3>
+        <p>19/10/2024</p>
+      </div>
+      <div class="card">
+        <span class="ic">🎯</span>
+        <h3>Mục đích</h3>
+        <p>Kết nối anh em đam mê bóng đá</p>
+      </div>
+      <div class="card full">
+        <span class="ic">🏟️</span>
+        <h3>Sân chơi thường xuyên</h3>
+        <p>Cập nhật tên sân quen thuộc của hội ở đây.</p>
+      </div>
+      <div class="card full">
+        <span class="ic">🍻</span>
+        <h3>Tinh thần của hội</h3>
+        <p>Vui là chính, bóng đá là đam mê. Thắng không kiêu, thua không nản — về là có bia.</p>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:26px;">
+      <div class="eyebrow">Người sáng lập</div>
+      <h2>Founders</h2>
+    </div>
+    <div class="founder-row">
+      <div class="founder">
+        <div class="ph"><img src="images/founder-1.jpg" alt="Founder 1"></div>
+        <div class="name">Tên Founder</div>
+        <div class="role">Nhà sáng lập</div>
+      </div>
+      <div class="founder">
+        <div class="ph"><img src="images/founder-2.jpg" alt="Founder 2"></div>
+        <div class="name">Tên Founder</div>
+        <div class="role">Nhà sáng lập</div>
+      </div>
+      <div class="founder">
+        <div class="ph"><img src="images/founder-3.jpg" alt="Founder 3"></div>
+        <div class="name">Tên Founder</div>
+        <div class="role">Nhà sáng lập</div>
+      </div>
+      <div class="founder">
+        <div class="ph"><img src="images/founder-4.jpg" alt="Founder 4"></div>
+        <div class="name">Tên Founder</div>
+        <div class="role">Nhà sáng lập</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. THỐNG KÊ -->
+  <section class="rv">
+    <div class="section-head">
+      <div class="eyebrow">Con số</div>
+      <h2>Thống kê đội bóng</h2>
+    </div>
+    <div class="stat-hero">
+      <div class="num">XX</div>
+      <div class="lbl">⚽ THÀNH VIÊN CHÍNH THỨC</div>
+    </div>
+  </section>
+
+  <!-- 4. ĐỘI HÌNH -->
+  <section class="rv">
+    <div class="section-head">
+      <div class="eyebrow">Anh em ra sân</div>
+      <h2>Đội hình / Thành viên</h2>
+    </div>
+    <div class="member-list">
+      <div class="member-card">
+        <div class="ph"><img src="images/member-1.jpg" alt="Thành viên 1"></div>
+        <div><div class="name">Tên thành viên</div><div class="nick">Biệt danh</div></div>
+      </div>
+      <div class="member-card">
+        <div class="ph"><img src="images/member-2.jpg" alt="Thành viên 2"></div>
+        <div><div class="name">Tên thành viên</div><div class="nick">Biệt danh</div></div>
+      </div>
+      <div class="member-card">
+        <div class="ph"><img src="images/member-3.jpg" alt="Thành viên 3"></div>
+        <div><div class="name">Tên thành viên</div><div class="nick">Biệt danh</div></div>
+      </div>
+      <div class="member-card">
+        <div class="ph"><img src="images/member-4.jpg" alt="Thành viên 4"></div>
+        <div><div class="name">Tên thành viên</div><div class="nick">Biệt danh</div></div>
+      </div>
+      <div class="member-card">
+        <div class="ph"><img src="images/member-5.jpg" alt="Thành viên 5"></div>
+        <div><div class="name">Tên thành viên</div><div class="nick">Biệt danh</div></div>
+      </div>
+      <div class="member-card">
+        <div class="ph"><img src="images/member-6.jpg" alt="Thành viên 6"></div>
+        <div><div class="name">Tên thành viên</div><div class="nick">Biệt danh</div></div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:12px;">Nhân bản khối <code>.member-card</code> để thêm thành viên mới.</p>
+  </section>
+
+  <!-- 5. LỊCH ĐÁ BÓNG -->
+  <section class="rv">
+    <div class="section-head">
+      <div class="eyebrow">Đừng lỡ hẹn</div>
+      <h2>Lịch đá bóng sắp tới</h2>
+    </div>
+    <div class="ticket">
+      <div class="ticket-stub">
+        <div class="wd">CN</div>
+        <div class="dd">14</div>
+        <div class="mm">Th09</div>
+      </div>
+      <div class="ticket-main">
+        <span class="ticket-badge">🔥 Sắp diễn ra</span>
+        <div class="vs">Hội iVan  vs  Đối thủ</div>
+        <div class="ticket-row">🕖 <b>19:00</b> — Giờ đá</div>
+        <div class="ticket-row">🏟️ <b>Tên sân bóng</b></div>
+        <div class="ticket-row">📍 Địa chỉ sân, quận/thành phố</div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--muted);text-align:center;">Nhân bản khối <code>.ticket</code> để thêm trận đấu khác.</p>
+  </section>
+
+  <!-- 6. KẾT QUẢ GẦN ĐÂY -->
+  <section class="rv">
+    <div class="section-head">
+      <div class="eyebrow">Trận vừa qua</div>
+      <h2>Kết quả các trận gần đây</h2>
+    </div>
+    <div class="soon-card">
+      <div class="ic">🕓</div>
+      <p>Sẽ cập nhật sau</p>
+    </div>
+  </section>
+
+  <!-- 7. GIẢI NỘI BỘ -->
+  <section class="rv">
+    <div class="section-head">
+      <div class="eyebrow">Vinh danh</div>
+      <h2>Kết quả giải đấu nội bộ</h2>
+    </div>
+    <div class="award-grid">
+      <div class="award"><div class="ic">👑</div><div class="title">Vua phá lưới</div><div class="name">Chưa cập nhật</div></div>
+      <div class="award"><div class="ic">🧤</div><div class="title">Thủ môn xuất sắc</div><div class="name">Chưa cập nhật</div></div>
+      <div class="award"><div class="ic">🎯</div><div class="title">Vua kiến tạo</div><div class="name">Chưa cập nhật</div></div>
+      <div class="award"><div class="ic">😂</div><div class="title">Cầu thủ hài hước nhất</div><div class="name">Chưa cập nhật</div></div>
+      <div class="award"><div class="ic">🩹</div><div class="title">Chuyên gia chấn thương</div><div class="name">Chưa cập nhật</div></div>
+      <div class="award"><div class="ic">🍺</div><div class="title">MVP sau trận</div><div class="name">Chưa cập nhật</div></div>
+    </div>
+  </section>
+
+  <!-- 8. THƯ VIỆN ẢNH -->
+  <section class="rv">
+    <div class="section-head">
+      <div class="eyebrow">Khoảnh khắc</div>
+      <h2>Thư viện hình ảnh</h2>
+    </div>
+    <div class="gallery-scroll" id="gallery">
+      <div class="gallery-item ph" data-ph="📷"><img src="images/gallery-1.jpg" alt="Ảnh 1"></div>
+      <div class="gallery-item ph" data-ph="📷"><img src="images/gallery-2.jpg" alt="Ảnh 2"></div>
+      <div class="gallery-item ph" data-ph="📷"><img src="images/gallery-3.jpg" alt="Ảnh 3"></div>
+      <div class="gallery-item ph" data-ph="📷"><img src="images/gallery-4.jpg" alt="Ảnh 4"></div>
+      <div class="gallery-item ph" data-ph="📷"><img src="images/gallery-5.jpg" alt="Ảnh 5"></div>
+      <div class="gallery-item ph" data-ph="📷"><img src="images/gallery-6.jpg" alt="Ảnh 6"></div>
+    </div>
+    <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:10px;">Bấm vào ảnh để phóng to. Nhân bản <code>.gallery-item</code> để thêm ảnh.</p>
+  </section>
+
+  <!-- 9. SLOGAN CUỐI -->
+  <div class="final rv">
+    <div class="quote">Không cần đá hay nhất,<br>chỉ cần <span>không bỏ anh em lại phía sau.</span></div>
+    <div class="sub">Thắng cùng vui – thua cùng nhậu. 🍻</div>
+    <div class="credit">HỘI iVAN © 2024 — made by anh em, cho anh em</div>
+  </div>
+
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose">✕</button>
+  <button class="lb-nav lb-prev" id="lbPrev">‹</button>
+  <img id="lbImg" src="" alt="Xem ảnh">
+  <button class="lb-nav lb-next" id="lbNext">›</button>
+</div>
+
+<script>
+  // fallback ảnh khi chưa upload vào /images
+  document.querySelectorAll('.ph img').forEach(img=>{
+    img.addEventListener('error',()=>{ img.closest('.ph').classList.add('img-missing'); }, {once:true});
+  });
+
+  // header shadow khi cuộn
+  const topbar=document.getElementById('topbar');
+  addEventListener('scroll',()=>{
+    topbar.style.background = scrollY>10 ? 'rgba(10,12,15,.92)' : 'rgba(10,12,15,.72)';
+  });
+
+  // reveal on scroll
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.12});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+  // lightbox gallery
+  const items=[...document.querySelectorAll('.gallery-item img')];
+  const lightbox=document.getElementById('lightbox');
+  const lbImg=document.getElementById('lbImg');
+  let idx=0;
+  function openLB(i){ idx=i; lbImg.src=items[idx].src; lbImg.classList.remove('zoomed'); lightbox.classList.add('open'); }
+  function closeLB(){ lightbox.classList.remove('open'); }
+  items.forEach((im,i)=> im.closest('.gallery-item').addEventListener('click',()=>openLB(i)));
+  document.getElementById('lbClose').addEventListener('click',closeLB);
+  document.getElementById('lbPrev').addEventListener('click',()=>openLB((idx-1+items.length)%items.length));
+  document.getElementById('lbNext').addEventListener('click',()=>openLB((idx+1)%items.length));
+  lbImg.addEventListener('click',()=> lbImg.classList.toggle('zoomed'));
+  lightbox.addEventListener('click',e=>{ if(e.target===lightbox) closeLB(); });
+</script>
+
+</body>
+</html>
